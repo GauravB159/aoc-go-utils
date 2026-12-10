@@ -60,6 +60,34 @@ func CreateCharacterGrid(lines []string) Grid {
 	return grid
 }
 
+func (key *Key) PrevCol() Key {
+	return Key{
+		Row: key.Row,
+		Col: key.Col - 1,
+	}
+}
+
+func (key *Key) NextCol() Key {
+	return Key{
+		Row: key.Row,
+		Col: key.Col + 1,
+	}
+}
+
+func (key *Key) PrevRow() Key {
+	return Key{
+		Row: key.Row - 1,
+		Col: key.Col,
+	}
+}
+
+func (key *Key) NextRow() Key {
+	return Key{
+		Row: key.Row + 1,
+		Col: key.Col,
+	}
+}
+
 func (grid *Grid) GetNumRows() int {
 	return grid.Rows
 }
