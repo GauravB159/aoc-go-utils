@@ -106,6 +106,26 @@ func (grid *Grid) GetValue(row int, col int) (int, bool) {
 	return value, exists
 }
 
+func (grid *Grid) GetPrevCol(key *Key) (int, bool) {
+	new_key := key.PrevCol()
+	return grid.GetValue(new_key.Row, new_key.Col)
+}
+
+func (grid *Grid) GetNextCol(key *Key) (int, bool) {
+	new_key := key.NextCol()
+	return grid.GetValue(new_key.Row, new_key.Col)
+}
+
+func (grid *Grid) GetPrevRow(key *Key) (int, bool) {
+	new_key := key.PrevRow()
+	return grid.GetValue(new_key.Row, new_key.Col)
+}
+
+func (grid *Grid) GetNextRow(key *Key) (int, bool) {
+	new_key := key.NextRow()
+	return grid.GetValue(new_key.Row, new_key.Col)
+}
+
 func (grid *Grid) SetValue(row int, col int, value int) {
 	key := Key{Row: row, Col: col}
 	grid.Data[key] = value
